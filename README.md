@@ -44,7 +44,7 @@ Deployment is handled by the GitHub Actions workflow in `.github/workflows/deplo
 
 ### How it works
 
-- **Pull requests** run `test` (type check + unit tests) and `build-and-deploy` (OpenNext build) to verify everything works.
+- **Pull requests** run `test` (type check + unit tests) and `build-and-deploy` (OpenNext build, then `npm run smoke`, which starts the built Worker locally with `wrangler dev` and fails unless `/` returns 200 with no runtime errors) to verify everything works. Run `npm run smoke` locally after `npx opennextjs-cloudflare build` to do the same check.
 - **Pushes to `main`** additionally deploy the built output to Cloudflare Workers via Wrangler.
 
 ### Required GitHub configuration
