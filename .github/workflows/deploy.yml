@@ -53,6 +53,11 @@ jobs:
           NEXT_PUBLIC_POSTHOG_KEY: ${{ vars.NEXT_PUBLIC_POSTHOG_KEY }}
           NEXT_PUBLIC_POSTHOG_HOST: ${{ vars.NEXT_PUBLIC_POSTHOG_HOST }}
 
+      # Start the built Worker locally and request /. Catches failures that only
+      # happen at request time inside workerd (#150), on PRs and before deploy.
+      - name: Smoke-test the built Worker
+        run: npm run smoke
+
       - name: Deploy to Cloudflare Workers
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: npx wrangler deploy

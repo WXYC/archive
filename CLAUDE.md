@@ -106,7 +106,7 @@ npm run deploy         # OpenNext build + deploy to Cloudflare Workers
 
 GitHub Actions workflow (`.github/workflows/deploy.yml`):
 1. **test** job: `npm ci`, `tsc --noEmit`, `npm run lint`, `npm test`
-2. **build-and-deploy** job: OpenNext build, then `wrangler deploy` on push to `main`
+2. **build-and-deploy** job: OpenNext build, then `npm run smoke` (`scripts/smoke-worker.sh`: starts the built Worker with local `wrangler dev`, requires 200 from `/` and no runtime errors in its log; runs on PRs too), then `wrangler deploy` on push to `main`
 
 Runtime **secrets** (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `BETTER_AUTH_JWKS_URL`, `LML_API_KEY`) are set on the Cloudflare Worker directly (`wrangler secret put`), not in GitHub. They are write-only: `wrangler secret list` returns names, never values.
 
